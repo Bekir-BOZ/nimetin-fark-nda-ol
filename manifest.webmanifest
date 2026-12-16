@@ -1,0 +1,17 @@
+{
+  "name": "Nimetin Farkında Ol",
+  "short_name": "Nimetin Farkında",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f1e7",
+  "theme_color": "#244b3c",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
