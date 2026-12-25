@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#244b3c">
+<meta name="description" content="Her gün bir nimet, bir tefekkür, bir iyilik.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Nimetin Farkında Ol</title>
+<style>
+:root{--green:#244b3c;--green2:#3d7057;--mint:#e7efe6;--cream:#f5f2e9;--paper:#fffdf8;--ink:#26382f;--muted:#718076;--line:#e7e2d7;--gold:#c49b58;--rose:#e9c9bd;--shadow:0 12px 34px #26382f0c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+button,textarea{font:inherit}button{cursor:pointer}
+header{background:radial-gradient(circle at 90% 0%,#527b5d 0,transparent 38%),var(--green);color:white;padding:26px 20px 30px;border-radius:0 0 30px 30px}
+.head-inner,main{max-width:680px;margin:auto}.brand{font-size:11px;letter-spacing:2.2px;font-weight:800;color:#d9e7da}.hero{font:26px/1.28 Georgia,serif;margin:15px 0 9px;max-width:530px}.sub{font-size:13px;color:#d5e0d8}.topline{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:12px;color:#e2ece3}.streak{border:1px solid #ffffff35;background:#ffffff12;border-radius:30px;padding:7px 11px}
+main{padding:18px 16px 105px}.meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px}.progress-wrap{height:7px;background:#e5e1d7;border-radius:20px;overflow:hidden;margin:10px 0 16px}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--green2),var(--gold));transition:width .35s}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:19px;margin:13px 0;box-shadow:var(--shadow)}.kicker{font-size:10px;letter-spacing:1.6px;color:var(--green2);font-weight:850}.daytitle{font:32px Georgia,serif;color:var(--green);margin:8px 0}.intro{font-size:15px;line-height:1.6}.section-title{font-size:14px;font-weight:850;color:var(--green);margin-bottom:9px}.bodycopy{font-size:14px;line-height:1.7;color:#4b5c50}.prompt{background:#edf2e9;border-radius:15px;padding:14px;margin-top:12px}.btn{border:0;border-radius:14px;padding:13px 15px;font-size:13px;font-weight:800}.primary{background:var(--green);color:white;width:100%}.primary:active{transform:scale(.99)}.secondary{background:var(--mint);color:var(--green)}.outline{background:transparent;border:1px solid var(--line);color:var(--green)}.btnrow{display:flex;gap:9px;margin-top:12px}.btnrow .btn{flex:1}.hint{font-size:11px;color:var(--muted);margin-top:9px;line-height:1.5}
+textarea{width:100%;min-height:100px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fffefb;color:var(--ink);resize:vertical;outline-color:var(--green2);font-size:14px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fffdf7ed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:10}.nav button{border:0;background:transparent;color:var(--muted);padding:8px 10px;border-radius:13px;font-size:11px;font-weight:750;min-width:65px}.nav button.active{background:var(--mint);color:var(--green)}.nav .ico{display:block;font-size:19px;margin-bottom:2px}
+.view{display:none}.view.active{display:block}.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.daybtn{border:1px solid var(--line);border-radius:13px;background:var(--paper);padding:10px 3px;color:var(--ink);font-size:12px;font-weight:800;min-height:62px}.daybtn small{display:block;font-size:9px;font-weight:500;color:var(--muted);margin-top:4px}.daybtn.done{background:#e5eee4;border-color:#b8cdb8;color:var(--green)}.daybtn.current{outline:2px solid var(--gold)}
+.tree-wrap{background:linear-gradient(#f3f5e9,#e9f0e4);border-radius:20px;padding:15px;text-align:center}.tree-wrap svg{width:min(100%,300px);height:auto;display:block;margin:auto}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stat{background:#f1f3eb;border-radius:14px;padding:12px 6px;text-align:center}.stat strong{display:block;color:var(--green);font:23px Georgia,serif}.stat span{font-size:10px;color:var(--muted)}
+.garden-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.flower{background:#f1f4eb;border-radius:15px;padding:12px 5px;text-align:center;min-height:96px}.flower .plant{font-size:30px}.flower strong{display:block;font-size:11px;color:var(--green);margin-top:5px}.flower small{font-size:9px;color:var(--muted)}
+.note-item{border-bottom:1px solid var(--line);padding:12px 0}.note-item:last-child{border:0}.note-item strong{font-size:12px;color:var(--green)}.note-item p{font-size:13px;line-height:1.55;margin:5px 0 0;white-space:pre-wrap}.note-date{font-size:10px;color:var(--muted);margin-top:4px}.backup-row{display:flex;gap:8px;flex-wrap:wrap}.backup-row .btn{flex:1;min-width:125px}.file-input{display:none}.garden-grid .flower{transition:transform .2s,background .2s}.garden-grid .flower:has(.plant:not(:empty)){background:#edf3e8}
+.quote{font:19px/1.5 Georgia,serif;color:var(--green);text-align:center;padding:9px}.empty{text-align:center;color:var(--muted);font-size:13px;padding:20px 8px}.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#243f32;color:white;padding:10px 15px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}.toast.show{opacity:1}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:20px 5px}
+@media(min-width:600px){header{padding-top:34px}.hero{font-size:30px}.nav button{min-width:90px;font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="head-inner">
+<div class="brand">NİMETİN FARKINDA OL</div>
+<div class="hero">“Belki de ihtiyacımız olan, yeni nimetlerden önce sahip olduklarımızı fark etmektir.”</div>
+<div class="sub">Her gün bir nimet • Bir tefekkür • Bir iyilik</div>
+<div class="topline"><span id="dateText">Bugünün yolculuğu</span><span class="streak">✦ <b id="streak">0</b> gün devam</span></div>
+</div></header>
+<main>
+<section class="view active" id="today">
+<div class="meta"><span id="dayLabel">1. GÜN • BUGÜNÜN NİMETİ</span><span id="countLabel">0 / 30 tamamlandı</span></div>
+<div class="progress-wrap"><div class="progress" id="progress"></div></div>
+<div class="card"><div class="kicker">BUGÜNÜN NİMETİ</div><div class="daytitle" id="title">Nefes</div><div class="intro" id="intro"></div></div>
+<div class="card"><div class="section-title">Biraz dur ve düşün</div><div class="bodycopy" id="reflection"></div><div class="prompt bodycopy" id="question"></div></div>
+<div class="card"><div class="section-title">Bugünün iyilik görevi</div><div class="bodycopy" id="action"></div><div class="btnrow"><button class="btn secondary" id="complete">Günü tamamladım ✓</button><button class="btn outline" id="next">Sonraki gün →</button></div><div class="hint" id="doneHint">Küçük bir adım da kıymetlidir. Hazır olduğunda tamamla.</div></div>
+<div class="card"><div class="section-title">Bugün kendime notum</div><textarea id="journal" placeholder="Bugün fark ettiğim nimet, hissettiğim şükür veya yapmak istediğim iyilik..."></textarea><button class="btn secondary" id="save" style="margin-top:10px;width:100%">Notumu kaydet</button><div class="hint" id="saveHint">Notların yalnızca bu cihazda saklanır.</div></div>
+<div class="card"><div class="quote">“Allah’ın nimetlerini saymaya kalksanız onları sayamazsınız.”</div><div class="hint" style="text-align:center">İbrahim Suresi, 34. ayet</div></div>
+</section>
+<section class="view" id="tree">
+<div class="card"><div class="kicker">ŞÜKÜR AĞACIM</div><div class="section-title" style="margin-top:7px">Fark ettikçe büyür</div><p class="bodycopy">Tamamladığın her gün ağacına yeni bir yaprak kazandırır. Bu ağaç, fark ettiğin nimetlerin küçük bir hatırası.</p>
+<div class="tree-wrap"><svg viewBox="0 0 300 270" role="img" aria-label="Şükür ağacı"><path d="M143 237 Q153 190 146 151 Q143 128 155 105" fill="none" stroke="#8b6747" stroke-width="17" stroke-linecap="round"/><path d="M149 178 Q110 151 91 126 M151 158 Q191 130 207 104 M149 139 Q119 111 117 86" fill="none" stroke="#8b6747" stroke-width="9" stroke-linecap="round"/><g id="leaves"></g><path d="M75 239 Q150 225 225 239" stroke="#a6b58d" stroke-width="5" fill="none" stroke-linecap="round"/><text x="150" y="260" text-anchor="middle" font-size="10" fill="#718076">Her yaprak bir farkındalık</text></svg></div>
+<div class="statgrid"><div class="stat"><strong id="treeLeaves">0</strong><span>Yaprak</span></div><div class="stat"><strong id="treeDays">0</strong><span>Tamamlanan gün</span></div><div class="stat"><strong id="treeLevel">1</strong><span>Ağaç seviyesi</span></div></div></div>
+<div class="card"><div class="section-title">Ağacına bir şükür ekle</div><p class="bodycopy">Bugün minnettar olduğun bir şeyi yaz. Bu not şükür günlüğüne de eklenecek.</p><textarea id="treeNote" placeholder="Bugün ... için şükrediyorum."></textarea><button class="btn primary" id="addThanks" style="margin-top:10px">Şükrümü ekle</button></div>
+</section>
+<section class="view" id="garden">
+<div class="card"><div class="kicker">İYİLİK BAHÇEM</div><div class="section-title" style="margin-top:7px">İyilik yaptıkça çiçek açar</div><p class="bodycopy">Her tamamladığın günlük iyilik görevi bahçene bir çiçek kazandırır. İyilik bazen bir tebessüm, bazen birinin yükünü hafifletmektir.</p>
+<div class="statgrid"><div class="stat"><strong id="flowerCount">0</strong><span>Açan çiçek</span></div><div class="stat"><strong id="gardenStage">Tohum</strong><span>Bahçenin hâli</span></div><div class="stat"><strong id="goodNotes">0</strong><span>Şükür notu</span></div></div></div>
+<div class="card"><div class="section-title">Bahçendeki güzellikler</div><div class="garden-grid" id="flowers"></div></div>
+<div class="card"><div class="section-title">Bugünün iyiliğini hatırla</div><p class="bodycopy" id="gardenTask"></p><button class="btn secondary" id="goToday" style="width:100%">Bugünün görevine git</button></div>
+</section>
+<section class="view" id="notes">
+<div class="card"><div class="kicker">ŞÜKÜR GÜNLÜĞÜM</div><div class="section-title" style="margin-top:7px">Güzel anları biriktir</div><p class="bodycopy">Kaydettiğin notlar burada tarihleriyle listelenir. Dilediğinde dönüp okuyabilirsin.</p><div id="notesList"></div></div>
+<div class="card"><div class="section-title">Hatıralarını koru</div><p class="bodycopy">Notlarını ve ilerlemeni bir yedek dosyası olarak indirebilir, başka bir cihazda geri yükleyebilirsin.</p><div class="backup-row"><button class="btn secondary" id="exportData">Yedeğimi indir ↓</button><button class="btn outline" id="importTrigger">Yedeği geri yükle ↑</button><input class="file-input" id="importFile" type="file" accept="application/json"></div><div class="hint">Yedek dosyan kişisel verilerini içerir. Güvenli bir yerde sakla.</div></div>
+<div class="card"><div class="section-title">30 günlük yolculuk</div><p class="bodycopy">İstediğin günü seçerek bütün nimet başlıklarını keşfedebilirsin.</p><div class="days" id="days"></div></div>
+<div class="card"><div class="section-title">Gizlilik ve uygulama hakkında</div><p class="bodycopy">Tamamlanan günler ve kişisel notların bu cihazın tarayıcı hafızasında saklanır. Bir hesaba gönderilmez. Tarayıcı verilerini silersen ilerlemen ve notların silinebilir.</p><p class="bodycopy">Bu uygulama kişisel tefekkür için hazırlanmış bir yardımcıdır; dinî hüküm veya ibadet yerine geçmez.</p></div>
+</section>
+<footer>Ücretsiz • Reklamsız • Notların cihazında saklanır</footer>
+</main>
+<nav class="nav" aria-label="Ana menü">
+<button class="active" data-view="today"><span class="ico">☀</span>Bugün</button>
+<button data-view="tree"><span class="ico">🌳</span>Şükür ağacı</button>
+<button data-view="garden"><span class="ico">🌼</span>İyilik bahçesi</button>
+<button data-view="notes"><span class="ico">📖</span>Günlüğüm</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const DAYS=[
+["Nefes","Her nefes, çoğu zaman fark etmeden aldığımız bir hayat nimeti.","Bugün birkaç dakika nefesinin doğal akışını fark et. Bedeninin sen istemeden sürdürdüğü bu düzen üzerine düşün.","Bugün birine içtenlikle hâlini hatırını sor.","Şu an fark ettiğin en küçük güzellik ne?"],
+["Görmek","Gözlerinle sevdiklerini, renkleri ve güzellikleri görebiliyorsun.","Çevrene bak ve gün içinde sıradan gördüğün üç güzelliği fark et.","Birinin işini kolaylaştıracak küçük bir yardım düşün.","Bugün gözünle gördüğün hangi güzellik seni durdurdu?"],
+["Duymak","Bir ses, bir selam, sevdiğinin sesi… İşitmek hayatla bağ kurmamızı sağlar.","Kuş sesini, rüzgârı veya sevdiğin birinin sesini dikkatle dinle.","Birini bölmeden, gerçekten dinleyerek ona zaman ayır.","Bugün hangi sesi yeniden fark ettin?"],
+["Su","Bir bardak suyun arkasında hayatı mümkün kılan büyük bir düzen var.","İçtiğin suyun kaynağını ve yaşam için önemini düşün.","Suyu boşa akıtma; evde tasarruf için bir adım at.","Suyun hayatındaki yerini hiç düşünmüş müydün?"],
+["Yiyecek","Soframıza gelen bir lokma; emek, toprak, su ve nice nimetin buluşmasıdır.","Bir öğünde acele etmeden yemeğinin nerelerden geçtiğini düşün.","Yiyecek israfını önle; artan gıdayı güvenli biçimde değerlendir veya paylaş.","Bugün sofranda hangi emeği fark ettin?"],
+["Uyku","Dinlenmek, bedenin kendini toparlamasına fırsat verir.","Uykunun bedenin ve zihnin için anlamını düşün.","Bir yakınının dinlenebilmesi için ona küçük bir kolaylık sağla.","Dinlenmenin kıymetini ne zaman daha çok anlıyorsun?"],
+["Aile","Yakınlarımızın varlığı bazen alışkanlık perdesinin arkasında kalır.","Ailenden bir kişiyi düşün. Onun hayatına kattığı üç güzelliği fark et.","Bir aile ferdine teşekkürünü açıkça söyle.","Ailenden kime bugün daha güzel bir söz söyleyebilirsin?"],
+["Zaman","Geçen zaman geri gelmez; her gün bize yeniden verilmiş bir imkândır.","Bugün zamanını en çok neye ayırdığını gözden geçir.","Değer verdiğin birine telefonsuz, dikkatli 10 dakika ayır.","Zamanını neye ayırmak isterdin?"],
+["Barınak","Güvende uyuyabildiğin bir yer, herkesin aynı ölçüde sahip olmadığı bir imkândır.","Evinin sana sağladığı korunma ve huzuru fark et.","İhtiyaç sahibi biri için uygun bir destek imkânı araştır.","Evin sana hangi duyguyu veriyor?"],
+["Temizlik","Temiz suya, temizliğe ve bakım imkânına erişmek hayatı kolaylaştırır.","Günlük temizlik imkânlarının hayatındaki yerini düşün.","Ortak kullandığın bir alanı senden sonra gelenler için temiz bırak.","Temizliğin hayatına kattığı kolaylık nedir?"],
+["Hareket","Yürümek, uzanmak, tutmak ve gündelik işleri yapabilmek çoğu zaman fark edilmez.","Bugün yaptığın sıradan bir hareketi fark et.","Hareket etmekte zorlanan birine uygun bir konuda yardım teklif et.","Bugün kolayca yaptığın hangi işi yeniden düşündün?"],
+["Konuşmak","Düşüncelerimizi ifade etmek ve sevdiklerimizle iletişim kurmak büyük bir imkândır.","Sözlerinin insanlarda nasıl iz bıraktığını düşün.","Kırıcı bir sözden kaçın; güzel ve doğru bir söz söyle.","Bugün sözlerinle kimin gönlünü ferahlatabilirsin?"],
+["Öğrenmek","Yeni bir şey öğrenebilmek, insanın kendini geliştirmesine kapı açar.","Bugün öğrendiğin bir bilgiyi ve onu nasıl faydaya dönüştürebileceğini düşün.","Öğrendiğin yararlı bir bilgiyi biriyle paylaş.","Son öğrendiğin faydalı şey neydi?"],
+["Dostluk","İyi bir dost, zor zamanda yükü hafifleten kıymetli bir destektir.","Hayatında sana iyilikle yaklaşan insanları hatırla.","Uzun zamandır aramadığın bir dostunu ara.","Kimin dostluğu sana güç veriyor?"],
+["Toprak","Toprak; gıdanın, bitkilerin ve pek çok canlının yaşam alanıdır.","Bir ağaca, toprağa veya yetişen bir bitkiye dikkatle bak.","Bir bitkiye bakım yap veya çevrende yeşil alanı koru.","Toprağın bize sunduğu hangi nimeti düşünüyorsun?"],
+["Güneş ışığı","Güneş ışığı yaşam döngülerinin ve günlük ritmimizin önemli parçalarındandır.","Gün ışığının hayatındaki etkisini gözlemle.","Enerji tasarrufu için gündüz doğal ışıktan yararlan.","Gün ışığında fark ettiğin bir güzellik ne?"],
+["Yağmur","Yağmur su döngüsünün parçasıdır; doğanın tazelenmesine katkı sağlar.","Yağmurun toprağa, bitkilere ve su kaynaklarına katkısını düşün.","Doğal kaynakları korumak için küçük bir adım at.","Yağmur sana neyi hatırlatıyor?"],
+["Sağlık hizmetleri","İhtiyaç duyduğumuzda destek ve tedavi imkânlarına ulaşabilmek kıymetlidir.","Sağlığın korunması için bugün yapabileceğin gerçekçi bir adımı belirle.","Bir hastaya veya bakım veren kişiye uygun bir destek sun.","Sana destek olan insanları hatırlıyor musun?"],
+["İş ve emek","Çalışabilmek, üretebilmek ve başkalarının emeğinden faydalanmak hayatın önemli parçalarıdır.","Bugün kullandığın bir ürünün arkasındaki görünmeyen emeği düşün.","Bir çalışanın emeğine teşekkür ederek saygını göster.","Bugün kimin emeğini fark ettin?"],
+["Güven","Kendini güvende hissetmek, günlük hayatı sürdürebilmeyi kolaylaştırır.","Hayatında güven duygusu veren kişi ve ortamları fark et.","Birinin sana emanet ettiği şeyi özenle koru.","Sana güven veren bir şey nedir?"],
+["Merhamet","Merhamet, başkasının ihtiyacını fark edip incitmeden yaklaşabilmektir.","Senden farklı durumda olan birinin neler yaşıyor olabileceğini düşün.","Karşılık beklemeden küçük bir iyilik yap.","Bugün kimin yükünü hafifletebilirsin?"],
+["Yeni bir başlangıç","Hata yaptığında dönmek, telafi etmek ve daha iyisini denemek için fırsat bulabilirsin.","Düzeltmek istediğin bir davranışı belirle. Kendine dürüst ama merhametli ol.","Gerekliyse özür dile veya bir hatayı telafi et.","Bugün hangi konuda yeniden başlayabilirsin?"],
+["Doğa","Canlılar ve ekosistemler birbirine bağlıdır; insan da bu bütünün parçasıdır.","Yakınındaki bir canlıyı veya doğal alanı gözlemle.","Çöpünü doğru yere at; mümkünse çevrenden küçük bir atığı topla.","Doğada seni en çok etkileyen şey nedir?"],
+["Barış ve huzur","Kavgasız, korkusuz ve huzurlu bir gün geçirmek büyük bir nimettir.","Huzurun olmadığı yerlerde insanların neler yaşadığını düşün.","Bir anlaşmazlığı büyütmek yerine yapıcı bir dil kullan.","Huzuru korumak için bugün ne yapabilirsin?"],
+["Mahremiyet","Kendine ait bir alanın ve özel hayatının korunması değerlidir.","Başkalarının özel alanına ve sınırlarına nasıl saygı gösterdiğini düşün.","Birinin özel bilgisini izinsiz paylaşma.","Başkalarının sınırlarına nasıl özen gösteriyorsun?"],
+["Ulaşım","Bir yere gidebilmek; yollar, araçlar, altyapı ve pek çok insanın emeğiyle mümkün olur.","Bugün yaptığın bir yolculuğun arkasındaki imkânları fark et.","Yolculukta ihtiyacı olan birine uygun şekilde yardımcı ol.","Bir yere ulaşabilmenin hangi kolaylığını fark ettin?"],
+["İletişim","Bilgiye ve uzaktaki insanlara ulaşmak büyük kolaylıklar sağlar.","Dijital imkânların sana kattıklarını ve senden götürdüğü zamanı düşün.","Çevrim içi ortamda doğru ve nazik bir katkı sun.","Teknolojiyi bugün kimin faydası için kullanabilirsin?"],
+["İrade","Durup düşünmek ve her dürtünün peşinden gitmemek için seçim yapabilirsin.","Bir isteğini hemen yerine getirmeden önce etkisini düşün.","Sana iyi gelmeyen bir alışkanlığa küçük bir sınır koy.","Bugün hangi güzel seçimi yapabilirsin?"],
+["Paylaşmak","Paylaşmak, sahip olduklarımızı başkalarının iyiliğine vesile kılabilir.","Hangi imkânını bir başkasının yükünü hafifletmek için kullanabilirsin?","Zamanını, bilgini veya emeğini ihtiyaca uygun biçimde paylaş.","Paylaşabileceğin en kıymetli şey ne?"],
+["Şükür ve sorumluluk","Şükür yalnızca söz değil; nimeti fark etmek ve onu iyilikte kullanmaya çalışmaktır.","Bu yolculuktan sende kalan üç farkındalığı düşün.","Sürdürebileceğin bir iyilik alışkanlığı seç ve ilk adımını at.","Bundan sonra hangi güzel alışkanlığı sürdürmek istiyorsun?"]
+];
+const $=id=>document.getElementById(id);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let current=Math.min(30,Math.max(1,Number(localStorage.getItem("nfo_current")||1)));
+let completed=get("nfo_completed",[]);
+let notes=get("nfo_notes",{});
+let thanks=get("nfo_thanks",[]);
+let history=get("nfo_history",[]);
+const saveState=()=>{localStorage.setItem("nfo_current",current);localStorage.setItem("nfo_completed",JSON.stringify(completed));localStorage.setItem("nfo_notes",JSON.stringify(notes));localStorage.setItem("nfo_thanks",JSON.stringify(thanks));localStorage.setItem("nfo_history",JSON.stringify(history))};
+function showToast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1900)}
+function render(){
+ const d=DAYS[current-1];$("dayLabel").textContent=current+". GÜN • BUGÜNÜN NİMETİ";$("countLabel").textContent=completed.length+" / 30 tamamlandı";$("progress").style.width=(completed.length/30*100)+"%";
+ $("title").textContent=d[0];$("intro").textContent=d[1];$("reflection").textContent=d[2];$("action").textContent=d[3];$("question").textContent="Kendine sor: "+d[4];
+ $("complete").textContent=completed.includes(current)?"Tamamlandı ✓":"Günü tamamladım ✓";$("complete").disabled=completed.includes(current);$("complete").style.opacity=completed.includes(current)?.7:1;
+ $("doneHint").textContent=completed.includes(current)?"Bu günün iyiliği bahçene, farkındalığı ağacına eklendi.":"Hazır hissettiğinde tamamla. Küçük bir adım da kıymetlidir.";
+ $("journal").value=notes[current]||"";$("saveHint").textContent=notes[current]?"Bu gün için bir notun kayıtlı.":"Notların yalnızca bu cihazda saklanır.";
+ $("gardenTask").textContent=d[3];$("dateText").textContent=new Intl.DateTimeFormat("tr-TR",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
+ $("streak").textContent=streakCount();renderDays();renderTree();renderGarden();renderNotes();
+}
+function streakCount(){let n=0;const set=new Set(completed);for(let i=30;i>=1;i--){if(set.has(i))n++;else if(n)break}return n}
+function renderDays(){$("days").innerHTML=DAYS.map((d,i)=>`<button class="daybtn ${completed.includes(i+1)?"done":""} ${current===i+1?"current":""}" data-day="${i+1}">${i+1}${completed.includes(i+1)?" ✓":""}<small>${d[0]}</small></button>`).join("")}
+function renderTree(){
+ const pts=[[150,48],[111,64],[188,69],[83,105],[132,101],[174,108],[218,111],[103,145],[151,143],[197,148],[126,77],[164,81],[73,133],[226,137],[145,31],[190,42],[111,119],[177,132],[93,82],[207,86],[130,166],[174,166],[150,119],[119,40],[185,95],[89,157],[211,158],[151,62],[137,91],[169,52]];
+ $("leaves").innerHTML=pts.map((p,i)=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="12" ry="7" transform="rotate(${i%2?35:-35} ${p[0]} ${p[1]})" fill="${i<completed.length?"#5f9565":"#c6d6b9"}" opacity="${i<completed.length?1:.55}"/>`).join("");
+ $("treeLeaves").textContent=completed.length;$("treeDays").textContent=completed.length;$("treeLevel").textContent=1+Math.floor(completed.length/6);
+}
+function renderGarden(){
+ const n=completed.length;$("flowerCount").textContent=n;$("goodNotes").textContent=thanks.length+Object.values(notes).filter(x=>x.trim()).length;
+ $("gardenStage").textContent=n===0?"Tohum":n<5?"Filiz":n<15?"Tomurcuk":n<25?"Çiçekli":"Bahar";
+ const emojis=["🌱","🌷","🌼","🌸","🌻","🪻"];
+ $("flowers").innerHTML=Array.from({length:12},(_,i)=>{let open=i<n;return `<div class="flower"><div class="plant">${open?emojis[(i+1)%emojis.length]:"·"}</div><strong>${open?"İyilik "+(i+1):"Bir iyilik bekliyor"}</strong><small>${open?"Bahçende açtı":"Bir adımınla açacak"}</small></div>`}).join("");
+}
+function renderNotes(){
+ const legacy=[...Object.entries(notes).filter(([k,v])=>v.trim()).map(([k,v])=>({day:Number(k),text:v,type:"Günlük",date:""})),...thanks.map(x=>({day:x.day,text:x.text,type:"Şükür",date:x.date||""}))];
+ const entries=[...history,...legacy].sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));
+ $("notesList").innerHTML=entries.length?entries.map(x=>`<div class="note-item"><strong>${escapeHtml(x.type||"Not")} • ${x.day||""}. gün — ${escapeHtml(DAYS[(x.day||1)-1]?.[0]||"")}</strong>${x.date?`<div class="note-date">${escapeHtml(x.date)}</div>`:""}<p>${escapeHtml(x.text)}</p></div>`).join(""):'<div class="empty">Henüz bir not eklemedin. Bugün fark ettiğin bir nimeti yazabilirsin. 🌿</div>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function setView(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===v));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.view===v));window.scrollTo({top:0,behavior:"smooth"})}
+$("complete").onclick=()=>{if(!completed.includes(current)){completed.push(current);completed.sort((a,b)=>a-b);saveState();render();showToast("Bir yaprak ağacına, bir çiçek bahçene eklendi 🌿")}};
+$("next").onclick=()=>{current=current===30?1:current+1;saveState();render();window.scrollTo({top:0,behavior:"smooth"})};
+$("save").onclick=()=>{const value=$("journal").value.trim();if(!value){showToast("Önce notunu yaz");return}notes[current]=value;history.push({type:"Günlük",day:current,text:value,date:new Intl.DateTimeFormat("tr-TR",{dateStyle:"long"}).format(new Date()),timestamp:Date.now()});saveState();render();showToast("Notun kaydedildi 📖")};
+$("addThanks").onclick=()=>{let t=$("treeNote").value.trim();if(!t){showToast("Önce şükrünü yaz");return}thanks.push({day:current,text:t,date:new Intl.DateTimeFormat("tr-TR",{dateStyle:"long"}).format(new Date())});history.push({type:"Şükür",day:current,text:t,date:new Intl.DateTimeFormat("tr-TR",{dateStyle:"long"}).format(new Date()),timestamp:Date.now()});$("treeNote").value="";saveState();render();showToast("Şükrün günlüğüne eklendi 🌱")};
+$("goToday").onclick=()=>setView("today");
+$("exportData").onclick=()=>{const payload={app:"Nimetin Farkında Ol",version:2,exportedAt:new Date().toISOString(),current,completed,notes,thanks,history};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="nimetin-farkinda-ol-yedek.json";a.click();URL.revokeObjectURL(url);showToast("Yedek dosyan hazır")};
+$("importTrigger").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.completed)||typeof data.notes!=="object")throw new Error("invalid");if(!confirm("Bu yedekteki bilgiler mevcut ilerlemenin üzerine yüklensin mi?"))return;current=Math.min(30,Math.max(1,Number(data.current)||1));completed=data.completed.filter(n=>Number.isInteger(n)&&n>=1&&n<=30);notes=data.notes||{};thanks=Array.isArray(data.thanks)?data.thanks:[];history=Array.isArray(data.history)?data.history:[];saveState();render();showToast("Yedeğin geri yüklendi 🌿")}catch(err){showToast("Yedek dosyası okunamadı") }finally{e.target.value=""}};
+document.querySelector(".nav").onclick=e=>{let b=e.target.closest("[data-view]");if(b)setView(b.dataset.view)};
+$("days").onclick=e=>{let b=e.target.closest("[data-day]");if(!b)return;current=Number(b.dataset.day);saveState();render();setView("today")};
+render();
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body>
+</html>
